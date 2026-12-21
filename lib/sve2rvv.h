@@ -22,11 +22,12 @@
 #define vfnmsac_vv_f32m1_m __riscv_vfnmsac_vv_f32m1_m
 #define vmnot_m_b32  __riscv_vmnot_m_b32
 #define vmseq_vv_u32m1_b32 __riscv_vmseq_vv_u32m1_b32
-#define vfmul_vv_f32m1_m(p, v0, v1, v_res, vl) __riscv_vfmul_vv_f32m1_m(pg, v1, v_res, vl)
+#define vfmul_vv_f32m1_m(p, v0, v1, v_res, vl) __riscv_vfmul_vv_f32m1_m((p), (v1), (v_res), (vl))
 #define vand_vx_u32m1 __riscv_vand_vx_u32m1
 #define vmseq_vx_u32m1_b32 __riscv_vmseq_vx_u32m1_b32
+#define vmand_mm_b32 __riscv_vmand_mm_b32
 #define vmnand_mm_b32 __riscv_vmnand_mm_b32
-#define vfredusum_vs_f32m1_f32m1_m(p, v0, v1, v_re, vl) __riscv_vfredusum_vs_f32m1_f32m1_m(pg, v0, v_re, vl)
+#define vfredusum_vs_f32m1_f32m1_m(p, v0, v1, v_re, vl) __riscv_vfredusum_vs_f32m1_f32m1_m((p), (v_re), (v1), (vl))
 #define vfmv_f_s_f32m1_f32 __riscv_vfmv_f_s_f32m1_f32
 #define vle32_v_f32m1_m(pg, v0, base, vl) __riscv_vle32_v_f32m1_m(pg, base, vl)
 #define vse32_v_f32m1_m  __riscv_vse32_v_f32m1_m

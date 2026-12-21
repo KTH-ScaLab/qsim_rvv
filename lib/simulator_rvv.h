@@ -448,8 +448,8 @@ namespace qsim
       }
 
 
-      pg = vmnand_mm_b32(pg_cqs0, pg_cqs1, numVals);
-      pg = vmnand_mm_b32(pg, pg_qs, numVals);
+      pg = vmand_mm_b32(pg_cqs0, pg_cqs1, numVals);
+      pg = vmand_mm_b32(pg, pg_qs, numVals);
       
       std::vector<unsigned> cqsh;
       for (auto v : cqs) {
@@ -501,8 +501,6 @@ namespace qsim
 
         double re = 0;
         double im = 0;
-	vfloat32m1_t re_t   = vfmv_v_f_f32m1(0.0f, numVals);
-        vfloat32m1_t im_t   = vfmv_v_f_f32m1(0.0f, numVals);
 
         uint64_t j = 0;
 
@@ -545,16 +543,14 @@ namespace qsim
             is = vle32_v_f32m1_m(pg, is, is_tmp + (k*lsize+s) * numVals, numVals);
             
 	    svfloat32_t v_re = vfmacc_vv_f32m1_m(pg, vfmul_vv_f32m1_m(pg, v_re, rs, rn, numVals), is, in, numVals);
-            svfloat32_t v_im = vfmacc_vv_f32m1_m(pg, vfmul_vv_f32m1_m(pg, v_im, rs, in, numVals), is, rn, numVals);
+            svfloat32_t v_im = vfnmsac_vv_f32m1_m(pg, vfmul_vv_f32m1_m(pg, v_im, rs, in, numVals), is, rn, numVals);
             
 	    //re += svaddv_f32(pg, v_re, numVals);
             //im += svaddv_f32(pg, v_im, numVals);
 	    
-	    re_t = vfredusum_vs_f32m1_f32m1_m(pg, re_t, re_t, v_re, numVals);
-            im_t = vfredusum_vs_f32m1_f32m1_m(pg, im_t, im_t, v_im, numVals);
-
-	    re = vfmv_f_s_f32m1_f32(re_t);
-	    im = vfmv_f_s_f32m1_f32(im_t);
+	    vfloat32m1_t zero_v = vfmv_v_f_f32m1(0.0f, numVals);
+	    re += vfmv_f_s_f32m1_f32(vfredusum_vs_f32m1_f32m1_m(pg, zero_v, zero_v, v_re, numVals));
+            im += vfmv_f_s_f32m1_f32(vfredusum_vs_f32m1_f32m1_m(pg, zero_v, zero_v, v_im, numVals));
           }
         return std::complex<double>{re, im};
       };
